@@ -1,9 +1,12 @@
+# Python artifacts (for serve.py)
+__pycache__/
+*.py[cod]
+
 # Environment and secrets
 .env
 .env.*
-!.env.example
 
-# Node (optional test artifacts)
+# Optional Node test artifacts
 node_modules/
 
 # Logs
