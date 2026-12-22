@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found (404) — BankCore</title>
+  <link rel="stylesheet" href="/assets/css/main.css?v=5">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      padding: 1.5rem;
+    }
+    .error-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      max-width: 480px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .error-badge {
+      display: inline-block;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--warning-text);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-card">
+    <span class="error-badge">404 NOT FOUND</span>
+    <h1 style="margin-bottom: 0.75rem;">Page Not Found</h1>
+    <p style="margin-bottom: 1.5rem;">
+      The page you requested could not be found on the BankCore platform. Please verify the URL or return to your banking dashboard.
+    </p>
+    <a id="btn-return-dashboard" href="/" class="btn btn-primary">
+      Return to your dashboard
+    </a>
+  </div>
+
+  <script type="module">
+    import { Auth } from '/assets/js/shared/auth.js';
+    const btn = document.getElementById('btn-return-dashboard');
+    if (Auth.isAuthenticated()) {
+      btn.setAttribute('href', Auth.getRoleDashboardPath());
+    } else {
+      btn.setAttribute('href', '/login.html');
+      btn.textContent = 'Go to sign in';
+    }
+  </script>
+</body>
+</html>
