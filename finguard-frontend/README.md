@@ -2,7 +2,7 @@
 
 Plain HTML5, CSS3, and vanilla JavaScript ES modules frontend (no build tools or external frameworks). Connects to the BankCore FastAPI backend at `http://127.0.0.1:8000` (configured in `assets/js/shared/config.js`).
 
-> See the root [README.md](../README.md) for backend setup, PostgreSQL initialization, and demo walkthrough steps. Keep both servers running.
+> For backend setup, PostgreSQL schema/seeding, ACIDCore verification, and the full demonstration walkthrough, see [finguard-backend/README.md](../finguard-backend/README.md). Keep both servers running.
 
 ---
 
@@ -56,3 +56,14 @@ finguard-frontend/
 - **Role-Based Guard**: Validates session via `/users/me` and enforces area access (`/admin/`, `/officer/`, `/customer/`).
 - **Automatic Token Refresh**: Refreshes expired JWT access tokens transparently using `/auth/refresh`.
 - **Dynamic Dashboards & Filters**: All KPIs, charts, dropdown options, statements, transfers, service requests, and paginated lists load from the backend with INR (`₹`) formatting.
+- **Quick Navigation & Themes**: Light/dark themes and `Ctrl+K` authorized page finder.
+
+---
+
+## Optional Frontend Tests
+
+Requires Node.js 22+ (not required to run the app itself):
+```powershell
+cd finguard-frontend
+node --test tests/client-tests.mjs
+```

@@ -1,21 +1,12 @@
-# Python artifacts
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
-ENV/
-.venv/
-
 # Environment and secrets
 .env
 .env.*
 !.env.example
 
+# Node (optional test artifacts)
+node_modules/
+
 # Logs
-.logs/
 *.log
 
 # IDE / Editor / OS
@@ -26,6 +17,6 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Packaging archives
+# Archives
 *.zip
 *.tar.gz

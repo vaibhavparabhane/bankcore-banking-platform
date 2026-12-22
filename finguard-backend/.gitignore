@@ -11,14 +11,21 @@ ENV/
 
 # Environment and secrets
 .env
-.env.local
+.env.*
+!.env.example
 
 # Logs
 .logs/
 *.log
 
-# IDE / Editor
+# IDE / Editor / OS
 .vscode/
 .idea/
 *.swp
 *.swo
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+*.tar.gz
